@@ -1,0 +1,48 @@
+:root{
+ --ink:#181a1b;--linen:#f2f3f0;--g:24px;
+ --top:max(env(safe-area-inset-top),var(--g));--bt:max(env(safe-area-inset-bottom),var(--g));
+ --lt:max(env(safe-area-inset-left),var(--g));--rt:max(env(safe-area-inset-right),var(--g))
+}
+.mobile{--g:14px;--thumb:74px}
+@media(max-width:375px),(max-height:500px){.mobile{--g:10px;--thumb:68px}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ink);color:var(--linen);font-family:Georgia,'Times New Roman',serif;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;height:100%;width:100%}
+main,#world,#vignette,#loading{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#world{outline:0;touch-action:none;cursor:crosshair}
+#vignette{pointer-events:none}
+.mobile #vignette{padding:var(--top) var(--rt) var(--bt) var(--lt)}
+#symbols{width:0;height:0;position:absolute}
+svg{width:22px;height:22px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;fill:none;display:block;pointer-events:none}
+[hidden]{display:none!important}
+button{display:grid;place-items:center;appearance:none;cursor:pointer;border:0;background:transparent;padding:0;color:inherit;font:inherit;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{cursor:default}
+.touch{display:none}
+@media(pointer:coarse),(max-width:650px){.touch{display:inline}.mouse{display:none}}
+
+/* The first page, before the harbor is open. */
+#loading{background:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:2}
+#loading svg{width:92px;height:82px}
+#loading p{font-size:36px;line-height:1.1;margin:16px 14px 12px}
+#loading .swell{background-image:url(print/swell-white.svg)}
+#loading small{font-size:17px;font-style:italic;margin-top:12px}
+#loading button{border:5px solid transparent;border-image:url(print/slip.svg) 56/14px/0 stretch;background:var(--under-paper);color:var(--ink);font-size:18px;min-height:48px;padding:4px 18px;margin-top:20px}
+#loading button:focus-visible{outline-color:var(--linen)}
+
+/* The harbor map. Places are lettered in small cartouches. */
+#atlas{pointer-events:none;position:absolute;inset:0}
+#atlas .cross{position:absolute;right:var(--rt);top:var(--top);pointer-events:auto}
+#stops button,#mapHint{
+ border:8px solid transparent;border-image:url(print/cartouche.svg) 64/16px/0 stretch;
+ background:var(--under-paper);color:var(--ink);font:17px/1.2 Georgia,serif;white-space:nowrap
+}
+#stops button{position:absolute;transform:translate(-50%,calc(-100% - 15px));pointer-events:auto;min-height:44px;padding:2px 9px}
+#stops button::after{content:"";position:absolute;left:calc(50% - 10px);bottom:-22px;width:20px;height:18px;background:url(print/pin.svg) center/contain no-repeat}
+#stops button.current,#stops button:hover,#stops button:focus-visible{border-image-source:url(print/cartouche-ink.svg);background:var(--under-ink);color:var(--linen)}
+#stops button.current{transform:translate(-50%,calc(-100% - 21px))}
+#stops button:focus-visible{outline:3px solid var(--linen);outline-offset:1px;z-index:1}
+#mapHint{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--bt);padding:5px 14px;font-style:italic;pointer-events:none;width:max-content;max-width:93vw;text-align:center}
+@media(max-width:760px),(max-height:500px){
+ #stops button{font-size:14px;padding:0 2px}
+ #mapHint{font-size:15px;padding:3px 8px}
+}

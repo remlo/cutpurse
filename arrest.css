@@ -1,0 +1,34 @@
+/* The watch has you. A notice from the watch house, with the bill below it. */
+#arrest{text-align:center}
+#heldTitle{margin-bottom:6px}
+#heldTitle:focus{outline:none}
+#heldWhy{font-style:italic;margin-bottom:4px}
+#heldFacts{display:flex;margin:0 0 10px;background:var(--rule) 0 0/240px 3px repeat-x,var(--rule) 60px 100%/240px 3px repeat-x;padding:11px 0 10px}
+#heldFacts div{flex:1;display:flex;flex-direction:column;gap:2px}
+#heldFacts b{order:-1}
+#heldFacts div+div{border-left:2px solid var(--print)}
+#heldFacts b{font-size:34px;font-weight:normal;line-height:1;font-variant-numeric:lining-nums}
+#heldChoices{display:grid;gap:7px;margin-bottom:10px}
+#heldChoices button{display:block;text-align:center;padding:7px 12px 9px}
+#heldChoices b,#heldChoices span{display:block}
+#heldChoices b{font-size:21px;font-weight:normal;margin-bottom:2px}
+#heldChoices button span{font-size:16px;line-height:1.25;text-align:center;text-wrap:balance}
+#heldNote{font-style:italic;margin-bottom:4px}
+/* The poster brings its own paper and frame. */
+#poster{display:block;margin:14px auto 16px;max-width:100%;transform:rotate(-1.4deg)}
+#lastThief{display:block;margin:12px auto 4px;max-width:100%}
+#poster[hidden],#lastThief[hidden]{display:none}
+#arrest.over button.primary{border-image-source:url(print/slip.svg);background:var(--under-paper);color:var(--print-ink)}
+#arrest.over button.primary:hover{border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper)}
+/* A phone on its side: the choices stand next to each other. */
+@media(max-height:500px) and (min-width:620px){
+ #arrest{width:min(760px,calc(100vw - 16px))}
+ #arrest .barsPiece{height:52px}
+ #arrest.over .barsPiece{display:none}
+ #arrest.over{padding-block:4px 6px}
+ #arrest.over :is(#heldWhy,#heldLost){margin-bottom:0}
+ #heldFacts{padding:7px 0 6px;margin-bottom:8px}
+ #heldFacts div{flex-direction:row;justify-content:center;align-items:baseline;gap:10px}
+ #heldChoices{grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+ #poster{margin:8px auto 10px;transform:rotate(-.7deg)}
+}

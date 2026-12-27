@@ -1,0 +1,42 @@
+/* The job page. What to do now is set largest. The rest is small print. */
+#logTitle{font-size:14px;letter-spacing:.13em;text-transform:uppercase;line-height:1.25;margin:2px 0 8px;text-align:left}
+#now{padding:2px 0 0}
+#nowStep{display:block;font-weight:normal;font-size:33px;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin-bottom:8px}
+#nowText{font-size:18px;line-height:1.32;margin-bottom:10px}
+#nowText:empty{display:none}
+#logWarning{border:solid var(--print);border-width:0 0 0 5px;padding:2px 0 3px 11px;font-style:italic}
+.logActions{display:flex;gap:8px;margin:4px 0 14px}
+#logTravel{flex:1.7}
+#logResume{flex:1}
+#samples{display:flex;gap:16px;margin:0 0 12px;font-size:17px}
+#samples span::before{content:"";display:inline-block;width:11px;height:11px;border:2px solid var(--print);margin-right:7px;transform:rotate(45deg) scale(.85)}
+#samples .taken::before{background:var(--print)}
+#questList{list-style:none;padding:12px 0 10px;margin:0;background:var(--rule) 0 0/240px 3px repeat-x}
+#questList:not(:has(li:not([hidden]))){display:none}
+#questList li{display:flex;gap:10px;align-items:baseline;padding:2px 2px;line-height:1.3}
+#questList span{width:18px;flex:none;text-align:center;font-variant-numeric:lining-nums}
+#questList b{font-weight:normal}
+#questList .done{font-style:italic}
+.logPay{background:var(--rule) 0 0/240px 3px repeat-x;padding:12px 2px 10px}
+.logPay b{font-weight:normal;font-size:18px}
+.logPay p{margin:2px 0 0}
+#stashRows{display:grid;gap:0;margin:0 2px}
+#stashRows button{display:flex;justify-content:space-between;gap:10px;text-align:left;border-width:5px 5px;padding:2px 8px;min-height:44px}
+#stashRows button:disabled{border-image:none;background:none}
+#stashInfo,#favorBook p{margin:2px 4px 8px}
+#favorStatus{font-style:italic}
+.leads{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.leads button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:8px 9px 5px}
+.leads b{font-size:19px;font-weight:normal;margin-bottom:4px}
+.leads span{font-size:15px;line-height:1.27;flex:1}
+.leads strong{font-weight:normal;font-size:16px;text-align:center;margin-top:8px;padding:8px 0 4px;background:var(--rule) 0 0/240px 3px repeat-x}
+.leads .chosen{border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper)}
+.leads :is(.chosen,button:hover) strong{background-image:url(print/line-white.svg)}
+@media(max-width:350px){.leads{grid-template-columns:1fr}}
+@media(max-height:500px) and (min-width:620px){
+ #questLog{width:min(740px,calc(100vw - 16px))}
+ #questLog .headpiece{display:none}
+ #logTitle{margin:12px 50px 6px 0}
+ #nowStep{font-size:27px}
+ #nowText{font-size:17px}
+}

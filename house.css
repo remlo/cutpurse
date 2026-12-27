@@ -1,0 +1,34 @@
+/* The counting house: a cut plan of the room, seen from above like the street. */
+#countingHouse{padding:8px 16px 12px}
+#countingHouse :is(.chHead,.chFoot,.chState){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#countingHouse h2{text-align:left;margin:4px 0 2px}
+#countingHouse .chHead button{width:auto}
+#countingHouse .chMap{position:relative;margin:8px 0 8px}
+#countingHouse .chMap svg{width:100%;height:auto;stroke:none;stroke-linejoin:miter}
+#countingHouse .chMap button{position:absolute;transform:translate(-50%,-50%);width:auto;padding:0 6px;min-height:44px;white-space:nowrap}
+#countingHouse .chMap button:disabled{font-style:normal;border-image-source:url(print/shut.svg)}
+#countingHouse .chMap button[aria-current=true]{border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper)}
+#countingHouse .chMap button[aria-current=true]::before{content:"";position:absolute;left:50%;top:-24px;width:20px;height:18px;margin-left:-10px;background:url(print/pin.svg) center/contain no-repeat}
+#countingHouse [data-do=desk]{left:75%;top:35%}
+#countingHouse [data-do=cover]{left:41%;top:50%}
+#countingHouse .front [data-do=entry]{left:36%;top:84%}
+#countingHouse .side [data-do=entry]{left:19%;top:80%}
+#chWatch{transform:rotate(-26deg);transition:transform .25s}
+.free #chWatch{transform:rotate(-90deg)}
+.taken #chBook,.taken #chWatch path:nth-child(-n+2){display:none}
+#countingHouse .chState{font-variant-numeric:lining-nums tabular-nums}
+#countingHouse .chState b{font-weight:normal;font-size:21px}
+#countingHouse .chTrack{margin-top:4px;height:12px;border:2px solid var(--print);padding:2px}
+#countingHouse .chTrack i{display:block;background:var(--print);height:100%;transform-origin:left}
+#countingHouse p{margin:8px 0;min-height:2.7em}
+#countingHouse [data-do=next]{flex:1.6}
+#countingHouse [data-do=leave]{flex:1}
+#countingHouse [data-do=next][aria-disabled=true]{border-image-source:url(print/shut.svg);background:var(--under-paper);color:var(--print-ink);font-style:italic;cursor:default}
+@media(prefers-reduced-motion:reduce){#chWatch{transition:none}}
+@media(max-height:460px) and (min-width:550px){
+ #countingHouse{width:min(96vw,760px)}
+ #countingHouse[open]{display:grid;grid-template-columns:52% 1fr;gap:4px 14px;align-items:center}
+ #countingHouse .chMap{grid-row:1/6;margin:0}
+ #countingHouse h2{font-size:23px}
+ #countingHouse p{margin:0}
+}

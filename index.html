@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1d1f">
+<title>Cutpurse · Blackwater Harbor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="print.css">
+<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="objectives.css">
+<link rel="stylesheet" href="deals.css">
+<link rel="stylesheet" href="payday.css">
+<link rel="stylesheet" href="honors.css">
+<link rel="stylesheet" href="house.css">
+<link rel="stylesheet" href="arrest.css">
+<link rel="stylesheet" href="street.css">
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+ <symbol id="harborSeal" viewBox="0 0 60 60">
+  <path d="M30 1L36 5L43 4L47 10L54 13L54 20L59 26L57 32L58 39L52 44L50 51L42 53L37 58L30 56L23 58L17 53L10 51L8 44L2 39L3 32L1 26L6 20L6 13L13 10L17 4L24 5Z" fill="#181a1b" stroke="#181a1b"/>
+  <circle cx="30" cy="30" r="23.3" fill="none" stroke="#f2f3f0" stroke-width="1"/>
+  <path d="M11 30A19 19 0 0 1 49 30M13 38Q30 60 47 38" fill="none" stroke="#f2f3f0" stroke-width="2" stroke-dasharray="1 4"/>
+  <path d="M16 22L24 28L30 16L36 28L44 22L40 35H20Z" fill="#f2f3f0" stroke="#f2f3f0"/>
+  <path d="M20 39Q25 36 30 39T40 39" fill="none" stroke="#f2f3f0" stroke-width="2"/>
+ </symbol>
+ <symbol id="ship" viewBox="0 0 66 58">
+  <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M4 38q19 8 55-1l-9 10H18ZM16 44q14 4 36-2M55 39l9-6M27 41V3m14 36V10M10 40L27 7l16 8 13 22M12 48q9 4 19 1t20 0l6-2M7 51q9 3 18 1t17 0 17-1M20 55l14-1m3 1 8-.5"/>
+   <path fill="currentColor" stroke="none" d="M27 2Q21 0 13 6Q20 5 27 7M41 9l-10 2 10 2M24 16Q15 25 18 34l-8 3Q12 29 24 16M29 11q10 6 10 13l-11-1q4-7 1-12M29 25q11-1 11 11l-14 2q6-5 3-13M44 16q6 5 9 18l-11 3q6-10 2-21M25 18q-6 10-5 18l5-2Z"/>
+   <path d="M21 15l16-1M17 26l22-1M45 22h6"/>
+  </g>
+ </symbol>
+ <symbol id="quayKey" viewBox="0 0 40 40">
+  <g stroke-width="1.9" transform="rotate(-38 20 20)">
+   <path d="M18 18a8 8 0 1 1 0-4h18v7h-4v-3h-3v4h-4v-4z" transform="translate(-3 3)"/>
+   <circle cx="7.4" cy="19" r="3.35"/><path d="M16 15v8m3-8v8M4 13l-2 3m2 7 2 2"/>
+  </g>
+ </symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6 3V5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="purse" viewBox="0 0 32 32"><path d="M11 9 7 3l5 1 3-2 4 2 6-1-4 6m-11 1 12-.4m-11 2C4 16-1 28 11 29c8 1 18 0 17-7-.4-4-4-8-7-10M12 13q-6 7-4 11m6-11-2 6m5-12 2-3m3 8q8-4 6 3M10 10Q5 9 4 14"/><path d="m20 18 3 4-3 4-3-4Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="vault" viewBox="0 0 24 24"><path d="M3 10q0-6 4-6h10q4 0 4 6v10H3zM3 11h7m4 0h7M7 4v6m10-6v6M7 14v6m10-6v6M10 10h4v4h-4z"/></symbol>
+ <symbol id="refuge" viewBox="0 0 24 24"><path d="M2 21h20M5 21V10q0-5 7-8 7 3 7 8v11M9 21V11q0-4 3-5 3 1 3 5v10"/></symbol>
+ <symbol id="eye" viewBox="0 0 32 26"><path d="M2 14Q15-2 30 14 15 29 2 14ZM6 4l2 3m8-6v4m10-1-2 3M7 23l2-2m16 2-2-2"/><circle cx="16" cy="14" r="5"/><circle cx="16" cy="14" r="1.7" fill="currentColor"/></symbol>
+ <symbol id="journalIcon" viewBox="0 0 26 24"><path d="M2 4Q8 2 13 6Q18 2 24 4V21Q18 19 13 22Q8 19 2 21ZM13 6V22M5 8L10 9M5 12L10 13M16 9L21 8M16 13L21 12"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3v16H6zm9 0h3v16h-3z"/></symbol>
+ </defs>
+</svg>
+<main id="game" aria-label="Cutpurse · Blackwater Harbor">
+ <canvas id="world" tabindex="0" aria-label="Move with WASD, the arrow keys or by dragging. Press E to steal or hide. Press H for help."></canvas>
+ <div id="vignette"></div>
+ <div id="keyNote" class="slip" role="status" hidden>
+  <svg aria-hidden="true"><use href="#quayKey"/></svg>
+  <div><b id="keyName"></b><span id="keyText"></span></div>
+ </div>
+ <div id="report" class="unseen"><span id="status" role="status">Clear</span> Purse <b id="pocket">0</b> Stash <b id="stash">0</b></div>
+ <button id="help" class="block" aria-label="Menu" title="Menu (Esc)" aria-haspopup="dialog"><svg><use href="#journalIcon"/></svg></button>
+ <div id="aim" class="slip" hidden>
+  <div id="aimline"></div>
+  <div id="strip"><div id="band"></div><div id="hand"><div id="needle"></div></div></div>
+ </div>
+ <div id="actbox" hidden>
+  <button id="act" class="slip">
+   <svg><use href="#purse"/></svg><span class="words"><b id="verb"></b><small id="detail"></small></span><kbd>E</kbd><strong id="thumb" aria-hidden="true"></strong>
+  </button>
+ </div>
+ <button id="questTab" class="slip" hidden aria-haspopup="dialog" aria-controls="questLog" aria-keyshortcuts="Q" title="Open the job (Q)">
+  <span id="questName"></span><b id="questAction"></b>
+ </button>
+ <div id="atlas" hidden>
+  <button class="cross" id="back" aria-label="Close harbor map"><svg><use href="#close"/></svg></button>
+  <div id="stops"></div><div id="mapHint">Choose a place. The arrow will point the way.</div>
+ </div>
+ <div id="toast" class="slip" role="status" hidden></div>
+ <div id="loading"><svg><use href="#ship"/></svg><p>Blackwater Harbor</p><i class="swell" aria-hidden="true"></i><small>Unfolding the map…</small></div>
+</main>
+<dialog id="story" aria-labelledby="chapterName" aria-describedby="pitch">
+ <div class="scene">
+  <div class="chapter">
+   <h1><img src="cutpurse.svg" alt="Cutpurse"></h1>
+   <div class="portName">Blackwater Quays</div>
+   <div class="coin"><img src="print/raven.svg" alt=""></div>
+   <h2 id="chapterName">The stolen seal</h2>
+   <p id="pitch">“Steal my seal from the marked merchant. Hide at the Market Cross chest until the watch is gone, and you’ll have a bed in the Rookery.”</p>
+   <div class="signed">Nell, Thieves’ Guild</div>
+   <div id="passage" hidden>
+    <div><small>You are here</small><b id="fromDistrict"></b></div>
+    <i class="way" aria-hidden="true"></i>
+    <div><small>Optional trip</small><b>The Rookery</b></div>
+   </div>
+   <p id="payout" hidden></p>
+   <div class="choice">
+    <button id="takeJob" autofocus>Take the job</button>
+    <button id="passJob">Free play</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="countingHouse" aria-label="Counting house"></dialog>
+<dialog id="questLog" aria-labelledby="logTitle">
+ <button id="logClose" class="cross" aria-label="Close job page"><svg><use href="#close"/></svg></button>
+ <i class="headpiece eyesPiece" aria-hidden="true"></i>
+ <h2 id="logTitle"></h2>
+ <section id="rivalPanel" hidden aria-label="The sixth receipt">
+  <div class="receipt"><span>Payroll VI</span><b id="paperName"></b><i>Edric Vane</i></div>
+  <b id="rivalWho"></b>
+  <p id="rivalStory"></p><p id="rivalCost"></p>
+  <button class="primary" id="rivalAct"></button>
+  <button id="rivalKeep"></button>
+  <p id="rivalNotice" role="status" hidden></p>
+  <button id="rivalReplay" hidden>Plan another heist</button>
+ </section>
+ <section id="payday" hidden aria-label="The sixth payday">
+  <div id="folio">
+   <svg viewBox="0 0 320 74" aria-hidden="true">
+    <path d="M13 58Q67 0 109 30T199 37T307 12" stroke="#181a1b" fill="none" stroke-dasharray="7 4" stroke-width="2"/>
+    <g fill="#181a1b" stroke="#f2f3f0" stroke-width="2.5"><path d="M34 23L50 33 49 48 33 56 18 47 19 32ZM118 17L133 27 132 42 116 50 101 41 102 26ZM201 20L216 30 215 45 199 53 184 44 185 29ZM285 0L300 10 299 25 283 33 268 24 269 9Z"/></g>
+    <g fill="none" stroke="#f2f3f0" stroke-width="1.8" stroke-linejoin="round">
+     <path d="M27 34H40V47H27ZM30 34V47M33 38H38M33 42H37M110 34H124M117 27V41M112 29L122 39M122 29L112 39"/>
+     <circle cx="194" cy="36" r="4"/><path d="M198 36H208V40M204 36V39M275 14L284 9L293 14ZM278 16V23M284 16V23M290 16V23M275 24H293"/>
+    </g>
+    <g font-family="Georgia,serif" font-size="14" fill="#181a1b" text-anchor="middle"><text x="34" y="71">Customs</text><text x="117" y="66">Market</text><text x="200" y="69">East bridge</text><text x="284" y="50">High Bank</text></g>
+   </svg>
+  </div>
+  <b id="jobStage"></b><p id="jobOrder"></p><p id="jobStakes"></p>
+  <button id="jobDo" class="primary"></button><button id="jobAlt"></button>
+  <p id="jobWarning" role="status" hidden></p>
+ </section>
+ <p id="walletLine" hidden></p>
+ <section id="casePanel" hidden aria-label="The dead man’s wages">
+  <div class="caseTabs" id="caseTabs"><button id="caseSenn">Senn</button><button id="caseRusk">Rusk</button></div>
+  <img id="caseSeal" src="print/raven.svg" alt="" hidden>
+  <b id="caseWho"></b><p id="caseClue"></p><p id="caseQuote"></p>
+  <p id="caseGift"></p><p id="caseRisk"></p><p id="caseAction"></p>
+  <p id="casePlan" hidden></p><p role="status" id="caseError" hidden></p>
+  <button id="caseWalk" class="primary" hidden></button>
+
+  <button id="casePay" class="primary" hidden></button>
+  <button id="caseFree" hidden></button>
+  <button id="caseOther" hidden></button>
+  <button id="caseBack" hidden></button>
+
+ </section>
+ <section id="now">
+  <b id="nowStep"></b><p id="nowText"></p>
+  <div id="samples" hidden><span id="sample1"></span><span id="sample2"></span><span id="sample3"></span></div>
+ </section>
+ <p id="logWarning" hidden></p>
+ <div class="logActions">
+  <button class="primary" id="logTravel" hidden></button>
+  <button id="logResume" autofocus>Resume</button>
+ </div>
+ <details id="favorBook" class="fold" hidden>
+  <summary id="favorTitle"></summary><p id="favorStatus"></p>
+  <div class="leads"><button id="leadfish"><b id="leadfishTitle"></b><span id="leadfishText"></span><strong id="leadfishLabel"></strong></button><button id="leadmarket"><b id="leadmarketTitle"></b><span id="leadmarketText"></span><strong id="leadmarketLabel"></strong></button></div>
+  <p>The arrow points to the chest you choose. Only one lead holds at a time.</p>
+ </details>
+ <ol id="questList">
+  <li id="qItem1"><span id="qNumber1"></span><b id="qStep1"></b></li>
+  <li id="qItem2"><span id="qNumber2"></span><b id="qStep2"></b></li>
+  <li id="qItem3"><span id="qNumber3"></span><b id="qStep3"></b></li>
+ </ol>
+ <div class="logPay" id="logPay"><b id="logPrize"></b><p id="logPrizeInfo"></p></div>
+ <details id="stashBook" class="fold"><summary id="stashTitle">Stashes</summary>
+  <p id="stashInfo">Choose an open chest and the arrow points the way.</p>
+  <div id="stashRows"><button id="stash0"></button><button id="stash1"></button><button id="stash2"></button><button id="stash3"></button><button id="stash4"></button><button id="stash5"></button></div>
+ </details>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <button class="cross" id="dismiss" aria-label="Close menu"><svg><use href="#close"/></svg></button>
+ <div class="menuNow">
+  <i class="headpiece harborPiece" aria-hidden="true"></i>
+  <h2 id="guideTitle"><span class="logotype">Cutpurse</span></h2>
+  <section id="menuJob" aria-label="Your job">
+   <div><small id="menuJobName"></small><b id="menuJobStep"></b></div>
+   <button id="readQuest" aria-keyshortcuts="Q" title="Job page (Q)">Job page</button>
+   <button id="meetNell" hidden>Meet Nell</button>
+  </section>
+  <dl class="tally">
+   <div><dt>Purse</dt><dd id="menuPurse"></dd></div>
+   <div><dt>Stash</dt><dd id="menuStash"></dd></div>
+   <div id="menuHead"><dt>Price on your head</dt><dd id="menuPrice"></dd></div>
+  </dl>
+  <p id="brief" hidden></p>
+  <p class="saveWarning" id="saveWarning" hidden>Your browser could not save. Progress is only safe in this tab.</p>
+ </div>
+ <div class="menuMore">
+  <div class="opt">
+   <button class="primary" id="resume" autofocus>Resume</button>
+   <button id="openMap" aria-keyshortcuts="M" title="Harbor map (M)">Harbor map</button>
+  </div>
+  <details class="fold" name="menu" id="howTo"><summary>How to play</summary>
+   <p class="hint" id="pauseTip" hidden><b>Now</b> <span id="pauseTipText"></span></p>
+   <dl class="rules">
+    <dt>Move</dt><dd><span class="touch">Drag to walk, farther to run.</span><span class="mouse">WASD or arrow keys. Hold Shift to run.</span> The arrow beside you points toward your job.</dd>
+    <dt>Steal</dt><dd>Walk up to someone and <span class="touch">tap.</span><span class="mouse">press E.</span> Do it again when the needle is in the band. The middle pays half as much again.<span id="sideHelp" hidden> The band is wider behind a mark and narrower in front.</span></dd>
+    <dt>Purses</dt><dd>Nobles carry the most, then merchants, then workers. <span id="goalHelp"></span></dd>
+    <dt>Streak</dt><dd>Each unseen lift in a row adds 10%, up to 50%. One purse of each kind pays 30 extra.<span id="notchHelp" hidden> After two kinds, a notch marks the third.</span></dd>
+    <dt>Watch</dt><dd>The ring around you fills while someone suspects you. When it is full, they give chase.</dd>
+    <dt>Hide</dt><dd id="hideHelp">Turn a corner first, then hide at a door. Stay until the watch is gone. Move to leave.</dd>
+    <dt>Caught</dt><dd><span id="oldCapture">You lose what is in your purse. Your stash is safe.</span><span id="caughtHelp" hidden>You lose your purse. Your stash pays a bribe or a fine, and every arrest raises the price. When you can’t pay, Nell helps once.</span></dd>
+   </dl>
+  </details>
+  <details class="fold" name="menu" id="soundView"><summary>Sound and view</summary>
+   <button id="sound">Sound on</button>
+   <div class="lens" role="group" aria-label="Street zoom">
+    <button id="smaller" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+    <button id="resetZoom" aria-label="Reset street zoom"><span id="magnification"></span></button>
+    <button id="larger" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+   </div>
+  </details>
+  <details class="fold" name="menu" id="standing"><summary>Your standing</summary>
+   <section class="honor" id="pauseRank" hidden>
+    <svg aria-hidden="true"><use href="#harborSeal"/></svg>
+    <div><small id="pauseTier"></small><b id="pauseTitle"></b><span id="pauseAction"></span></div>
+   </section>
+   <div class="roomLine"><b id="roomState"></b><span id="roomHint"></span></div>
+   <button id="swapStart" hidden></button>
+   <button id="swapRook" hidden>Start in the Rookery</button>
+   <p id="priceLine" hidden></p>
+   <p id="stats"></p>
+   <details id="guideCrewBook" class="fold" hidden><summary id="guideCrewCount"></summary><div id="guideCrewList"></div></details>
+   <canvas id="lastThief" role="img" hidden></canvas>
+  </details>
+  <details class="fold" name="menu" id="leaving"><summary id="leaveTitle">End run</summary>
+   <p id="leaveText"></p>
+   <button id="retire">End this run</button>
+  </details>
+  <p id="trialNote" hidden>Playtest. Progress lasts until you close this tab.</p>
+ </div>
+</dialog>
+<dialog id="arrest" aria-labelledby="heldTitle">
+ <i class="headpiece barsPiece" aria-hidden="true"></i>
+ <h2 id="heldTitle" tabindex="-1" autofocus></h2>
+ <p id="heldWhy" hidden></p>
+ <p id="heldLost"></p>
+ <div id="heldFacts"><div><small>Price on your head</small><b id="heldPrice"></b></div><div><small>Stashed coins</small><b id="heldStash"></b></div></div>
+ <div id="heldChoices">
+  <button id="payBribe"><b id="payBribeTitle"></b><span id="payBribeText"></span></button>
+  <button id="payFine"><b id="payFineTitle"></b><span id="payFineText"></span></button>
+  <button id="payNell" class="primary" hidden><b id="payNellTitle"></b><span id="payNellText"></span></button>
+ </div>
+ <canvas id="poster" role="img" hidden></canvas>
+ <p id="heldNote"></p>
+ <button class="primary" id="newThief" hidden>Begin as a new thief</button>
+</dialog>
+<dialog id="recap" aria-labelledby="result">
+ <i class="headpiece harborPiece" aria-hidden="true"></i>
+ <h2 id="result"></h2><p id="haul"></p>
+ <p id="blame" hidden></p>
+ <div class="roomLine"><b id="recapKey"></b><span id="nextStep"></span></div>
+ <p id="endWarning" class="saveWarning" hidden>Progress is only available in this tab.</p>
+ <p id="sealResult" hidden></p>
+ <div class="opt" id="starts">
+  <button class="primary" id="retryJob" hidden>Retry Nell’s job</button>
+  <button class="primary" id="quayStart" hidden>Fish Quay</button>
+  <button class="primary" id="again">New run</button>
+  <button id="rookStart" hidden>Rookery</button>
+ </div>
+ <section class="honor" id="endRank" hidden>
+  <svg aria-hidden="true"><use href="#harborSeal"/></svg>
+  <div><small id="endTier"></small><b id="endTitle"></b><span id="endAction"></span></div>
+ </section>
+ <section id="night" hidden>
+  <i class="headpiece nellPiece" aria-hidden="true"></i>
+  <b>Nell · The first night</b>
+  <p id="lastWord"></p>
+  <div class="opt"><button id="playNight">Replay that night</button><button id="keepPlaying">Continue</button></div>
+ </section>
+ <p class="hint" id="endTip" hidden><b>Next time</b> <span id="endTipText"></span></p>
+ <dl id="ledger"></dl>
+</dialog>
+<script src="streets.js"></script>
+<script src="tiles.js"></script>
+<script src="vectors.js"></script>
+<script src="routes.js"></script>
+<script src="recognition.js"></script>
+<script src="collector.js"></script>
+<script src="escorts.js"></script>
+<script src="house.js"></script>
+<script src="payday.js"></script>
+<script src="law.js"></script>
+<script src="heist.js"></script>
+<script src="cover.js"></script><script src="compass.js"></script>
+<script src="progress.js"></script>
+<script src="signs.js"></script>
+<script src="stamps.js"></script>
+<script src="sight.js"></script>
+<script src="street-cues.js"></script>
+<script src="guild.js"></script>
+<script src="tips.js"></script>
+<script src="seal.js"></script>
+<script src="districts.js"></script>
+<script src="washing.js"></script>
+<script src="story.js"></script>
+<script src="stashes.js"></script>
+<script src="casebook.js"></script>
+<script src="senn.js"></script>
+<script src="rusk.js"></script>
+<script src="bargain.js"></script>
+<script src="ranks.js"></script>
+<script src="aftermath.js"></script>
+<script src="memory.js"></script>
+<script src="honors.js"></script>
+<script src="poster.js"></script>
+<script src="arrest.js"></script>
+<script src="deals.js"></script>
+<script src="contacts.js"></script>
+<script src="objectives.js"></script>
+<script src="parts.js"></script>
+<script src="round.js"></script>
+<script src="shadow.js"></script>
+<script src="poses.js"></script>
+<script src="follow.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

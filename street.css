@@ -1,0 +1,69 @@
+/* What is drawn over the street while playing. The frames are in print.css, the menus in the other files. */
+#vignette{background:none}
+.unseen,.mobile #act .words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.slip,.block{box-sizing:border-box}
+#keyNote,#toast,#aim,#actbox,#questTab{position:absolute;left:0;top:0;will-change:transform}
+#toast,#keyNote,#aim{pointer-events:none}
+
+/* One mark in the corner opens the menu. */
+#help{position:absolute;top:var(--top);right:var(--rt);width:46px;height:46px;padding:0;z-index:1}
+#help svg{width:23px;height:23px}
+
+/* The act, beside its owner. */
+#act{display:flex;align-items:center;gap:9px;padding:3px 9px 4px 8px;text-align:left;white-space:nowrap}
+#act svg{width:25px;height:25px;flex:none}
+#act b{display:block;font-size:18px;line-height:1.15;font-weight:normal}
+#act small{display:block;font-size:13.5px;line-height:1.25}
+#act small:empty,#thumb{display:none}
+#act kbd{font:15px/1 Georgia,serif;padding:4px 7px 5px;background:var(--print-ink);color:var(--print-paper);margin-left:3px}
+#act.shut b{text-decoration:line-through;text-decoration-thickness:1.5px}
+#act.idle kbd{display:none}
+#act:active svg{transform:translateY(1px)}
+
+/* The timing strip, cut like a rule. The best place to lift is also the darkest. */
+#aim{width:var(--meter-width);padding:5px 9px 8px;text-align:center}
+#aimline{font-size:14px;line-height:18px}
+#aimline:empty{display:none}
+#strip{height:15px;margin:3px 0 1px;position:relative;border-block:1.5px solid var(--print-ink)}
+#band{position:absolute;height:100%;background:
+ linear-gradient(var(--print-ink),var(--print-ink)) center/34% 100% no-repeat,
+ repeating-linear-gradient(115deg,var(--print-ink) 0 1.4px,transparent 1.4px 4px);
+ border-inline:1.5px solid var(--print-ink)}
+#hand{position:absolute;inset:0;will-change:transform}
+#needle{position:absolute;left:0;top:-6px;width:6px;height:calc(100% + 12px);transform:translateX(-50%);background:var(--print-ink);border:1.5px solid var(--print-paper);outline:1px solid var(--print-ink)}
+
+/* News travels with the thief. */
+#toast{font-size:15px;line-height:1.3;padding:3px 10px 4px;max-width:calc(100vw - 24px)}
+#keyNote{display:flex;align-items:center;gap:9px;padding:4px 12px 5px 8px;white-space:nowrap}
+#keyNote svg{width:32px;height:32px;flex:none}
+#keyNote b,#keyNote span{display:block;font-size:14px;line-height:1.35}
+#keyNote b{font-size:16px}
+
+/* The job, on a slip that comes and goes. */
+#questTab{left:var(--lt);top:var(--top);display:block;text-align:left;padding:4px 13px 6px 11px;max-width:calc(100vw - 100px)}
+#questName{display:block;color:inherit;letter-spacing:0;font-size:13px;line-height:1.35}
+#questAction{display:block;font-size:17px;line-height:1.2;font-weight:normal}
+@media(prefers-reduced-motion:no-preference){#questTab,#toast{animation:laid .18s steps(3)}@keyframes laid{from{opacity:0}}}
+
+main.map :is(#aim,#actbox,#help,#questTab,#keyNote){display:none}
+main.map #toast{transform:translateX(-50%)!important;left:50%;top:auto;bottom:calc(var(--bt) + 62px)}
+
+@media(hover:hover){#act:hover,#questTab:hover{text-decoration:underline;text-underline-offset:3px}}
+#help:focus-visible,#act:focus-visible,#questTab:focus-visible{outline:2px solid var(--print-paper);outline-offset:1px}
+
+/* On a phone the act is a stamp under the thumb. */
+.mobile{--g:14px;--thumb:76px}
+.mobile #actbox{left:auto;top:auto;right:calc(var(--rt) + 10px);bottom:calc(var(--bt) + 12px);width:var(--thumb);height:var(--thumb);z-index:1}
+.mobile #act{position:relative;width:100%;height:100%;flex-direction:column;justify-content:center;gap:2px;padding:0}
+.mobile #act svg{width:29px;height:29px}
+.mobile #act kbd{display:none}
+.mobile #thumb{display:block;font:bold 15px/1 Georgia,serif}
+.mobile #act.shut #thumb{text-decoration:line-through}
+.mobile #questTab{padding:3px 11px 5px 9px}
+.mobile #questAction{font-size:16px}
+@media(max-width:375px),(max-height:500px){
+ .mobile{--g:10px;--thumb:68px}
+ .mobile #act svg{width:25px;height:25px}
+ .mobile #thumb{font-size:14px}
+}
+#vignette{padding:var(--top) var(--rt) var(--bt) var(--lt)}

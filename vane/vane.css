@@ -1,0 +1,61 @@
+/* Loaded inside the shadow root of Vane House. It cannot reach the harbor. */
+:host{all:initial}
+*{box-sizing:border-box}
+canvas,main,aside{position:absolute;inset:0;color:#f7efdc;font:17px Georgia,'Times New Roman',serif;--gold:#e7ca8a;--ink:#1e2021}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+button,select{font:inherit;min-height:45px;border:1px solid #a49b85;padding:10px 14px;background:var(--ink);color:inherit;cursor:pointer;touch-action:manipulation;border-radius:1px;box-shadow:0 0 0 3px #191b1d,0 4px 10px #0007}
+button:enabled:hover,button[aria-pressed=true],button:focus-visible,select:focus-visible{color:var(--gold);border-color:var(--gold);background:#37342c}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{color:#a09c92}
+button.primary{color:#201c15;background:var(--gold);font-weight:bold;border:3px double #32291e}
+button.primary:hover,button.primary:focus-visible{background:#fff0c9;color:#000}
+main{pointer-events:none;user-select:none;-webkit-user-select:none;padding:max(17px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) max(19px,env(safe-area-inset-bottom)) max(17px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between}
+main button{pointer-events:auto}
+[hidden],.note:empty{display:none!important}
+header,footer,nav{display:flex;align-items:center;gap:12px}
+header{align-items:flex-start}
+.box{background:#1d1f21ed;border:1px solid #e9dec9;box-shadow:0 0 0 3px #161716,0 4px 10px #0007;padding:9px 15px;min-width:200px}
+.alert{min-width:175px;margin-right:auto}
+.cash{min-width:0;color:var(--gold);font-weight:bold;line-height:26px}
+small{display:block;font:bold 14px Georgia,serif;letter-spacing:.06em;color:var(--gold);margin-bottom:4px}
+.bar{height:6px;background:#565556;margin-top:6px}
+.bar i{display:block;height:100%;width:0}
+nav{position:absolute;right:max(16px,env(safe-area-inset-right));top:42%;flex-direction:column}
+nav button{width:45px;padding:0;font-size:22px}
+footer{justify-content:center;flex-wrap:wrap;align-self:center;max-width:100%;gap:11px}
+.act{min-width:232px}
+.note{position:absolute;bottom:94px;left:50%;transform:translateX(-50%);text-align:center;background:#171719ee;padding:9px 16px;width:max-content;max-width:92%;border-bottom:1px solid #d7bf89;font-size:16px}
+aside{display:flex;align-items:flex-start;padding:28px 7vw;overflow:auto;overscroll-behavior:contain;background:linear-gradient(90deg,#101112fc 0%,#101112f5 31%,#101112bb 48%,#10111215 83%)}
+aside.map{background:none;align-items:flex-end;justify-content:flex-end;padding:17px}
+article{width:min(450px,100%);text-align:center;line-height:1.42;margin:auto 0}
+.map article{margin:0;width:auto}
+article button,select{width:100%;display:block;margin:13px 0}
+article h1{font-size:clamp(32px,4vw,46px);line-height:1.08;font-weight:400;margin:16px auto}
+p{margin:14px 0}
+summary,label{color:var(--gold)}
+select{font-size:16px}
+details{text-align:left;font-size:16px;margin:14px 0}
+summary{cursor:pointer;min-height:44px;line-height:44px}
+@media(max-width:840px){
+ aside{background:#111315df;padding:24px 6vw}
+ article{margin:auto}
+ header{gap:8px;flex-wrap:wrap}
+ .box{min-width:0;font-size:15px;padding:7px 9px}
+ header .box:first-child{margin-right:auto;max-width:58%}
+ .alert{order:4;margin:0;font-size:14px}
+ main{padding:max(12px,env(safe-area-inset-top)) max(11px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left))}
+ .cash,header button{font-size:14px;padding:7px 9px}
+ footer{gap:8px;width:100%}
+ footer button{font-size:14px;padding:7px 5px;flex:1}
+ .act{order:-1;flex:0 0 100%}
+ .note{bottom:131px;font-size:15px}
+ nav{right:max(11px,env(safe-area-inset-right))}
+ .bar{height:4px}
+}
+@media(max-height:520px){
+ nav{flex-direction:row;top:32%}
+ footer{width:auto}
+ .act{flex-basis:auto;min-width:150px}
+ .note{bottom:73px}
+ .alert{order:0}
+}

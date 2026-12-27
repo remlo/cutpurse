@@ -1,0 +1,12 @@
+/* The heist plan, drawn on the back of a bill. */
+#folio svg{display:block;width:100%;height:auto;stroke:none;margin-bottom:6px}
+#jobStage,#rivalWho,#caseWho{display:block;font-weight:normal;font-size:25px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:2px 0 7px}
+#jobOrder{font-size:17px}
+#jobStakes,#rivalCost,#caseRisk,#jobWarning,#rivalNotice{font-style:italic}
+#jobWarning,#rivalNotice{border:solid var(--print);border-width:0 0 0 5px;padding:2px 0 3px 11px}
+#payday button,#rivalPanel button,#casePanel>button{margin-bottom:6px}
+@media(max-height:500px) and (min-width:620px){
+ #payday:not([hidden]){display:grid;grid-template-columns:42% 1fr;column-gap:20px;align-content:start}
+ #payday>*{grid-column:2}
+ #folio{grid-column:1;grid-row:1/8;align-self:center}
+}

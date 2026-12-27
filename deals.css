@@ -1,0 +1,16 @@
+/* Senn, Rusk and the sixth receipt. */
+.caseTabs{display:flex;gap:6px;margin-bottom:8px}
+.caseTabs button.chosen{border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper);font-style:normal}
+#caseSeal{float:right;width:62px;margin:0 0 6px 12px}
+#caseQuote,#rivalStory{font-size:19px;line-height:1.28;font-style:italic}
+#caseAction{font-size:17px}
+#caseError{border:solid var(--print);border-width:3px 0;padding:7px 0;font-weight:bold}
+#walletLine{font-size:16px;text-align:center}
+#casePanel.confirming #caseAction{font-size:20px;margin:14px 0 18px}
+.receipt{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;transform:rotate(-1deg);margin:4px 4px 16px;padding:8px 12px;
+ border:5px solid transparent;border-image:url(print/slip.svg) 56/14px/0 stretch;background:url(print/line.svg) 0 29px/240px 3px repeat-x padding-box,url(print/line.svg) 60px 52px/240px 3px repeat-x padding-box
+}
+.receipt span{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.receipt b{font-weight:normal;font-size:15px;white-space:nowrap;margin-top:4px;grid-column:1}
+.receipt i{font-size:21px;grid-row:1/3;grid-column:2;transform:rotate(-7deg);white-space:nowrap}

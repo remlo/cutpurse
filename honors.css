@@ -1,0 +1,14 @@
+/* Rank, and the page Nell keeps for the very end. */
+.honor{display:flex;align-items:center;gap:13px;margin:6px 4px 10px}
+.honor svg{height:56px;width:56px;flex:none}
+.honor:not(.tier5) svg{display:none}
+.honor:not(.tier5)::before{content:"I";flex:none;width:46px;height:46px;display:grid;place-items:center;font-size:21px;border:7px solid transparent;border-image:url(print/block.svg) 56/14px/0 stretch;background:var(--under-ink);color:var(--print-paper)}
+.honor.tier2::before{content:"II"}.honor.tier3::before{content:"III"}.honor.tier4::before{content:"IV"}
+.honor small,.honor b,.honor span{display:block}
+.honor b{font-size:23px;font-weight:normal;line-height:1.1;margin:2px 0}
+.honor span{line-height:1.25}
+#recap .honor{background:var(--rule) 0 0/240px 3px repeat-x;padding-top:12px;margin-inline:0}
+#night{margin:12px 0 0;text-align:center}
+#night>b{font-weight:normal;font-size:23px}
+#night p{font-style:italic;margin:6px 0 10px}
+#recap:has(#night:not([hidden]))>:is(.harborPiece,#sealResult,#endTip){display:none}

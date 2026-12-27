@@ -1,0 +1,140 @@
+/* Everything drawn on paper comes from one shop: ink on paper, cut by hand.
+   The frames, rules and ornaments are cut by art/build-print.cjs. */
+:root{
+ --print-ink:#181a1b;--print-paper:#f2f3f0;
+ --under-paper:url(print/paper.svg) 50%/calc(100% - 4px) calc(100% - 4px) no-repeat border-box;
+ --under-ink:url(print/ink.svg) 50%/calc(100% - 8px) calc(100% - 8px) no-repeat border-box
+}
+/* Two frames for anything laid over the street. They hold from 60 x 28 px up.
+   The class brings no size of its own beyond the frame, so set padding where it is used. */
+.slip,.block{
+ border:5px solid transparent;border-image:url(print/slip.svg) 56/14px/0 stretch;
+ background:var(--under-paper);color:var(--print-ink);
+ font-family:Georgia,'Times New Roman',serif;padding:4px 10px
+}
+.block{border-width:7px;border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper);padding:2px 8px}
+
+/* A sheet. The street behind it falls into hatched shade. */
+dialog{
+ --print:var(--print-ink);--bare:var(--print-paper);
+ --rule:url(print/line.svg);--swell:url(print/swell.svg);--flowers:url(print/flowers.svg);--hand:url(print/hand.svg);--hand-over:url(print/hand-white.svg);
+ color:var(--print);background:var(--under-paper);border:16px solid transparent;border-image:url(print/sheet.svg) 160/40px/0 stretch;
+ width:min(470px,calc(100vw - 12px));max-width:none;
+ max-height:calc(100dvh - max(12px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 8px));
+ padding:10px 7px 14px;scrollbar-gutter:stable both-edges;overflow:hidden auto;overscroll-behavior:contain;font-size:16px;line-height:1.35
+}
+dialog::backdrop{background:url(print/shade.svg) 0 0/240px}
+/* The same sheet printed in reverse. */
+dialog.over,#story{
+ --print:var(--print-paper);--bare:var(--print-ink);
+ --rule:url(print/line-white.svg);--swell:url(print/swell-white.svg);--flowers:url(print/flowers-white.svg);--hand:url(print/hand-white.svg);--hand-over:url(print/hand.svg);
+ border-image-source:url(print/night.svg);background:var(--under-ink)
+}
+dialog::-webkit-scrollbar{width:11px}
+dialog::-webkit-scrollbar-track{background:none}
+dialog::-webkit-scrollbar-thumb{background:var(--print) padding-box;border:solid transparent;border-width:14px 4px}
+@supports (-webkit-touch-callout:none){dialog{padding-inline:18px}}
+@supports not selector(::-webkit-scrollbar){dialog{padding-inline:12px;scrollbar-width:thin;scrollbar-color:var(--print) var(--bare)}}
+dialog p{margin:0 0 10px;text-wrap:pretty}
+dialog h2{font-weight:normal;font-size:30px;line-height:1.08;letter-spacing:-.012em;text-align:center;margin:8px 0;text-wrap:balance}
+dialog small,dialog dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2}
+.swell{display:block;height:11px;width:min(260px,100%);margin:0 auto;background:url(print/swell.svg) center/260px 11px no-repeat}
+
+/* Cut blocks for buttons. */
+dialog button{
+ min-height:46px;width:100%;border:5px solid transparent;border-image:url(print/slip.svg) 56/14px/0 stretch;
+ background:var(--under-paper);color:var(--print-ink);font:17px/1.16 Georgia,'Times New Roman',serif;padding:3px 10px;text-align:center
+}
+dialog button.primary{border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper)}
+dialog button:active:not(:disabled){transform:translateY(1px)}
+dialog button:focus-visible{outline:3px solid var(--print);outline-offset:1px}
+dialog button:disabled{border-image-source:url(print/shut.svg);background:var(--under-paper);color:var(--print-ink);font-style:italic}
+@media(hover:hover){
+ dialog button:hover:not(:disabled){border-image-source:url(print/block.svg);background:var(--under-ink);color:var(--print-paper)}
+ dialog button.primary:hover:not(:disabled){border-image-source:url(print/slip.svg);background:var(--under-paper);color:var(--print-ink)}
+}
+.opt{display:flex;gap:8px}
+.cross,dialog .cross{width:46px;height:46px;min-height:0;padding:0;border:7px solid transparent;border-image:url(print/block.svg) 56/14px/0 stretch;background:var(--under-ink);color:var(--print-paper);font:inherit}
+dialog .cross{position:absolute;right:-4px;top:4px;z-index:2}
+.cross svg{width:20px;height:20px;stroke-width:2.6;stroke-linecap:butt}
+.cross:hover,dialog .cross:hover:not(:disabled){border-image-source:url(print/slip.svg);background:var(--under-paper);color:var(--print-ink)}
+#atlas .cross:focus-visible{outline-color:var(--print-paper)}
+
+/* Pictures are cut from the same block as Nell’s portrait. */
+.headpiece{display:block;position:relative;isolation:isolate;overflow:hidden;clip-path:inset(1px);background:var(--print-ink);height:88px;margin:0 0 10px}
+.headpiece::before{content:"";position:absolute;inset:0;background:url(nell.webp) 3.9% 13.2%/295% no-repeat;filter:grayscale(1) contrast(1.35);mix-blend-mode:lighten}
+.headpiece::after{content:"";position:absolute;inset:0;border:5px solid transparent;border-image:url(print/mount.svg) 56/14px/0 stretch}
+@media(min-width:650px){.harborPiece::before{background-position:3.9% 16.4%}}
+.eyesPiece::before{background-position:86% 27.5%;background-size:225%}
+.barsPiece{height:132px}
+.barsPiece::before{background-position:11% 47%;background-size:262%}
+.barsPiece::after{border:0;border-image:none;background:url(print/bars.svg) center/auto 100% repeat-x}
+.nellPiece{height:150px}
+.nellPiece::before{background-position:62% 24%;background-size:170%}
+
+/* Folded parts. A pointing hand shows where the paper opens. */
+.fold{background:var(--rule) 0 0/240px 3px repeat-x;padding-top:3px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 6px;font-size:17px;line-height:1.2;touch-action:manipulation}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"";flex:none;width:30px;height:17px;background:var(--hand) center/contain no-repeat}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold>summary:focus-visible{outline:3px solid var(--print);outline-offset:-3px}
+@media(hover:hover){.fold>summary:hover{background:var(--print);color:var(--bare)}.fold>summary:hover::before{background-image:var(--hand-over)}}
+.fold[open]{padding-bottom:10px}
+@media(prefers-reduced-motion:no-preference){.fold>summary::before{transition:transform .12s}}
+
+/* The menu. */
+.logotype{display:block;height:38px;width:190px;margin:0 auto;background:var(--print);-webkit-mask:url(cutpurse.svg) center/contain no-repeat;mask:url(cutpurse.svg) center/contain no-repeat;color:transparent;font-size:0}
+#guide h2{margin:4px 0 8px}
+#menuJob{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--rule) 0 0/240px 3px repeat-x;padding:12px 2px 10px}
+#menuJob div{flex:1 1 190px;min-width:0}
+#menuJob small,#menuJob b{display:block}
+#menuJob b{font-weight:normal;font-size:23px;line-height:1.12;margin-top:4px;text-wrap:balance}
+#menuJob button{width:auto;flex:none;padding-inline:12px}
+.tally{display:flex;margin:0;background:var(--rule) 0 0/240px 3px repeat-x,var(--rule) 60px 100%/240px 3px repeat-x;padding:11px 0 10px;text-align:center}
+.tally div{flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+.tally dt{font-size:12px;letter-spacing:.07em}
+.tally div:last-child:nth-child(3){flex:2.1}
+.tally div+div{border-left:2px solid var(--print)}
+.tally dd{margin:0;font-size:30px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+#brief{margin:9px 0 0;text-align:center;text-wrap:balance;font-style:italic}
+.saveWarning{border:solid var(--print);border-width:3px 0;padding:7px 0;margin:10px 0;font-weight:bold;text-align:center}
+.menuMore>.opt{margin:12px 0 10px}
+.rules,#ledger{display:grid;grid-template-columns:66px 1fr;gap:7px 10px;margin:2px 4px}
+.rules dt{padding-top:3px;font-size:12px}
+.rules dd,#ledger dd{margin:0}
+.hint{margin:2px 4px 10px;border:solid var(--print);border-width:0 0 0 5px;padding:2px 0 3px 11px;font-style:italic}
+.hint b{font-style:normal;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-right:3px}
+.lens{display:grid;grid-template-columns:54px 1fr 54px;gap:6px;margin-top:6px}
+#magnification::before{content:"Street zoom · "}
+#standing>p,#leaving>p{margin:8px 4px}
+#standing>button{margin-top:6px}
+#trialNote{margin:8px 0 0;font-size:14px;font-style:italic;text-align:center}
+.roomLine{margin:8px 4px}
+.roomLine b,.roomLine span{display:block}
+.met,.unknown{padding:7px 4px 8px 14px}
+.met b::before,.unknown b::before{content:"";display:inline-block;width:9px;height:9px;margin:0 9px 1px -14px;transform:rotate(45deg) scale(.8);border:2px solid var(--print)}
+.met b::before{background:var(--print)}
+.unknown b{font-weight:normal;font-style:italic}
+.met p,.unknown p{margin:1px 0 0}
+@media(max-height:500px) and (min-width:620px){
+ #guide{width:min(800px,calc(100vw - 16px))}
+ #guide[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+ #guide .headpiece{display:none}
+ #guide h2{margin-top:12px}
+ .menuMore>.opt{margin-top:0;padding-right:46px}
+}
+
+/* The last page of a run. */
+#recap h2{margin:6px 0 2px}
+#haul{text-align:center;font-size:18px;margin-bottom:8px}
+#blame{text-align:center;font-style:italic}
+#recap .roomLine{background:var(--rule) 0 0/240px 3px repeat-x;padding:11px 0 2px;text-align:center}
+#recap .roomLine b{font-size:19px;font-weight:normal}
+#starts{flex-wrap:wrap;margin:10px 0 12px}
+#starts button{flex:1 1 105px}
+#sealResult{text-align:center}
+#ledger{grid-template-columns:1fr auto;gap:0;background:var(--flowers) 50% 0/32px 12px repeat-x;padding:20px 2px 0;margin:12px 0 0}
+#ledger dt{font-size:16px;letter-spacing:0;text-transform:none;line-height:1.55;overflow:hidden;white-space:nowrap}
+#ledger dt::after{content:" . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."}
+#ledger dd{text-align:right;line-height:1.55;padding-left:8px;font-variant-numeric:lining-nums tabular-nums}
