@@ -2,8 +2,7 @@
 // Reuse the paths on the art sheet at every zoom. Parts are grouped by the
 // pivot they turn around. Forward is negative Y in the local figure space.
 async function loadWalker(){
- const res=await fetch('people.svg');
- if(!res.ok)throw Error('Could not load figures');
+ const res=await bring('people.svg');
  const doc=new DOMParser().parseFromString(await res.text(),'image/svg+xml');
  const cuts=new Map();
  function commands(nodes){

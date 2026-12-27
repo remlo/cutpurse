@@ -177,8 +177,9 @@ function home(atDocks=false,rook=false){
 function pulse(){ping=performance.now();dirty=true}
 async function openHarbor(){
  try{
-  const img=new Image();img.src='tiles/wharf/overview.webp';
-  const [,bits,sprite]=await Promise.all([img.decode(),fetch('wharf.bin').then(r=>r.arrayBuffer()),loadWalker(),Parts.load()]);
+  const img=new Image();
+  const map=bring('tiles/wharf/overview.webp').then(()=>{img.src='tiles/wharf/overview.webp';return img.decode()});
+  const [,bits,sprite]=await Promise.all([map,bring('wharf.bin').then(r=>r.arrayBuffer()),loadWalker(),Parts.load()]);
   bg=img;
   actor=sprite;streets=new Streets(new Uint8Array(bits),zone.margin,bg.width,bg.height);
   home();loaded=true;el('loading').hidden=true;

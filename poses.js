@@ -77,9 +77,7 @@ const Poses=(()=>{
  let wait;
  function load(){
   return wait??=Promise.all(['people.svg','poses.svg'].map(async file=>{
-   const res=await fetch(file);
-   if(!res.ok)throw Error('Could not load '+file);
-   return res.text()
+   return (await bring(file)).text()
   })).then(sheets=>read(...sheets)).catch(err=>{wait=null;throw err})
  }
 
